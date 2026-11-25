@@ -4,8 +4,8 @@ module Ladb::OpenCutList::Zip
   # A class to hold unknown extra fields so that they are preserved.
   class ExtraField::Unknown # :nodoc:
     def initialize
-      @local_bin = +''
-      @cdir_bin = +''
+      @local_bin = ''.dup
+      @cdir_bin = ''.dup
     end
 
     def merge(binstr, local: false)

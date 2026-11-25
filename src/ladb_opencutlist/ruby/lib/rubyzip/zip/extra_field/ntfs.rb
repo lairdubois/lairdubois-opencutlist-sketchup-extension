@@ -53,7 +53,7 @@ module Ladb::OpenCutList::Zip
       # reserved 0 and tag 1
       s = [0, 1].pack('Vv')
 
-      tag1 = (+'').force_encoding(Encoding::BINARY)
+      tag1 = ''.dup.force_encoding(Encoding::BINARY)
       if @mtime
         tag1 << [to_ntfs_time(@mtime)].pack('Q<')
         if @atime

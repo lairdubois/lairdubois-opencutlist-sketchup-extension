@@ -7,7 +7,7 @@ module Ladb::OpenCutList::Zip
       @read_so_far = 0
     end
 
-    def read(length = nil, outbuf = +'')
+    def read(length = nil, outbuf = ''.dup)
       return (length.nil? || length.zero? ? '' : nil) if eof
 
       if length.nil? || (@read_so_far + length) > decompressed_size

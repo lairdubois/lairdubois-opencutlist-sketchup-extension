@@ -204,7 +204,7 @@ module Ladb::OpenCutList::Zip
       root = ::File::SEPARATOR
       naive = ::File.join(root, cleanpath.to_s)
       # Allow for Windows drive mappings at the root.
-      ::File.absolute_path(cleanpath.to_s, root).match?(/([A-Z]:)?#{naive}/i)
+      ::File.absolute_path(cleanpath.to_s, root).match(/([A-Z]:)?#{naive}/i) ? true : false
     end
 
     def local_entry_offset #:nodoc:all
@@ -709,7 +709,7 @@ module Ladb::OpenCutList::Zip
         get_input_stream do |is|
           bytes_written = 0
           warned = false
-          buf = +''
+          buf = ''.dup
           while (buf = is.sysread(Ladb::OpenCutList::Zip::Decompressor::CHUNK_SIZE, buf))
             os << buf
             bytes_written += buf.bytesize

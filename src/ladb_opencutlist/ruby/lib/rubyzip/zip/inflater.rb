@@ -5,11 +5,11 @@ module Ladb::OpenCutList::Zip
     def initialize(*args)
       super
 
-      @buffer = +''
+      @buffer = ''.dup
       @zlib_inflater = ::Zlib::Inflate.new(-Zlib::MAX_WBITS)
     end
 
-    def read(length = nil, outbuf = +'')
+    def read(length = nil, outbuf = ''.dup)
       return (length.nil? || length.zero? ? '' : nil) if eof
 
       while length.nil? || (@buffer.bytesize < length)

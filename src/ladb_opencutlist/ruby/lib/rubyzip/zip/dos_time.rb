@@ -63,7 +63,7 @@ module Ladb::OpenCutList::Zip
         end
 
         def <(other)
-          (self <=> other).negative?
+          (self <=> other) < 0
         end
 
         def <=(other)
@@ -71,7 +71,7 @@ module Ladb::OpenCutList::Zip
         end
 
         def >(other)
-          (self <=> other).positive?
+          (self <=> other) > 0
         end
 
         def >=(other)

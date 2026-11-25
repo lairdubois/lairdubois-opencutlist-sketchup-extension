@@ -9,7 +9,7 @@ module Ladb::OpenCutList::Zip
       @decrypter = decrypter
     end
 
-    def read(length = nil, outbuf = +'')
+    def read(length = nil, outbuf = ''.dup)
       return (length.nil? || length.zero? ? '' : nil) if eof
 
       while length.nil? || (buffer.bytesize < length)
@@ -28,7 +28,7 @@ module Ladb::OpenCutList::Zip
     end
 
     def buffer
-      @buffer ||= +''
+      @buffer ||= ''.dup
     end
 
     def input_finished?

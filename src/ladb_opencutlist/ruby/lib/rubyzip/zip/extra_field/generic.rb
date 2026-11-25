@@ -21,7 +21,7 @@ module Ladb::OpenCutList::Zip
         return false
       end
 
-      [binstr[2, 2].unpack1('v'), binstr[4..-1]]
+      [binstr[2, 2].unpack('v').first, binstr[4..-1]]
     end
 
     def to_local_bin

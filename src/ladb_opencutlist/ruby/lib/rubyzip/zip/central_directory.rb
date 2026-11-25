@@ -158,7 +158,7 @@ module Ladb::OpenCutList::Zip
       @size_in_bytes = size_in_bytes unless size_in_bytes == 0xFFFFFFFF
       @cdir_offset = cdir_offset unless cdir_offset == 0xFFFFFFFF
 
-      @comment = if comment_length.positive?
+      @comment = if comment_length > 0
                    buffer.slice(STATIC_EOCD_SIZE, comment_length)
                  else
                    ''
