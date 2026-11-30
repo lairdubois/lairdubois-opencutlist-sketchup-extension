@@ -37,6 +37,8 @@ module Ladb
         ex.description = 'Holzlisten- und Schnittplänegenerator für Platten und Stangen für Tischler/Schreiner/Zimmerer. Open Source, crowdfunded und einfach zu bedienen ;)'
       when 'es'
         ex.description = 'Generador de listado de piezas y diagrama de corte de tableros y listones para carpinteros. Software de código abierto, financiado por crowdfunding, es fácil de usar ;)'
+      when 'fa'
+        ex.description = 'تولیدکنندهٔ لیست برش و چیدمان بهینهٔ ورق‌ها و تیرک‌ها برای نجاران. متن‌باز، با حمایت مالی کاربران و بسیار ساده برای استفاده ;)'
       when 'fr'
         ex.description = 'Générateur de fiche de débit et calepinage de panneaux et barres pour les boiseux. Open Source, financé par les utilisateurs et facile à utiliser ;)'
       when 'he'
