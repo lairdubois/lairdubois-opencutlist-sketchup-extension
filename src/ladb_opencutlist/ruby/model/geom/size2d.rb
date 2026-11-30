@@ -48,8 +48,20 @@ module Ladb::OpenCutList
       self == o
     end
 
+    # Must stay consistent with == which compares Lengths with SketchUp's
+    # tolerance: hashing the raw floats would split equal sizes (ex: a
+    # mirrored part whose width differs by 1e-15") in Hash and group_by.
     def hash
-      @length.hash ^ @width.hash
+      [ _hash_value(@length), _hash_value(@width) ].hash
+    end
+
+    protected
+
+    # Round to SketchUp's length tolerance (0.001") so that lengths equal
+    # within the tolerance share the same hash (except across a rounding
+    # boundary, which no hash can avoid)
+    def _hash_value(l)
+      l.to_f.round(3)
     end
 
   end

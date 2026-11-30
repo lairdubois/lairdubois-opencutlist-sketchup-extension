@@ -127,10 +127,10 @@ module Ladb::OpenCutList
       super && o.thickness == @thickness
     end
 
-  end
+    def hash
+      [ super, _hash_value(@thickness) ].hash
+    end
 
-  def hash
-    super.hash ^ @thickness.hash
   end
 
 end
