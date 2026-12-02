@@ -1,7 +1,7 @@
 // CONSTANTS
 // ======================
 
-const EXTENSION_BUILD = '202611301038';   // /!\ Auto-generated line, do not edit //
+const EXTENSION_BUILD = '202612021839';   // /!\ Auto-generated line, do not edit //
 
 // UI /////
 

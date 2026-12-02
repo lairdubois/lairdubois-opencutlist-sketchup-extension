@@ -37,6 +37,9 @@ in 8.x, 7.x, 6.x, 5.x, 4.x, 3.x, 2.x, 1.x and 0.x versions.
 
 ## Lab
 
+### 2026-12-02
+  * Fixed Divider: never reuse the cabinet's own definition
+  * Dialog: stop errors from freezing SketchUp and OpenCutList
 ### 2026-11-30
   * Fixed "Group identical parts" option 
   * Updated translations
