@@ -3089,10 +3089,15 @@
                             });
                             $btnLabels.on('click', function () {
 
+                                // No solution (packing failed) = no bins to label
+                                if (!solution || !solution.bins) {
+                                    return;
+                                }
+
                                 // Compute label bins (a list of sheet or bar index attached to part id)
                                 let binDefs = {};
                                 let binIndex = 0;
-                                $.each(response.solution.bins, function () {
+                                $.each(solution.bins, function () {
                                     for (let i = 0; i < this.count; i++) {
                                         binIndex++;
                                         $.each(this.part_infos, function (v) {

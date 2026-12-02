@@ -12,8 +12,27 @@
 </head>
 <body>
 <script type="text/javascript">
-    window.onerror = function (errorMsg, url, lineNumber) {
-        alert('Error: ' + errorMsg + '\n Script: ' + url + '\n Line: ' + lineNumber);
+    {# No native alert() here: on SketchUp 2027 an open JS alert can deadlock SketchUp (force quit needed) #}
+    window.onerror = function (errorMsg, url, lineNumber, columnNumber, error) {
+        var text = 'Error: ' + errorMsg + '\n Script: ' + url + '\n Line: ' + lineNumber + ', Column: ' + columnNumber + (error && error.stack ? '\n Stack: ' + error.stack : '');
+        if (window.console) console.error(text);
+        var banner = document.getElementById('ladb_js_errors');
+        if (!banner) {
+            banner = document.createElement('div');
+            banner.id = 'ladb_js_errors';
+            banner.style.cssText = 'position:fixed;left:10px;right:10px;bottom:10px;z-index:2147483647;max-height:40%;overflow:auto;padding:8px 30px 8px 10px;background:#f2dede;border:1px solid #a94442;border-radius:4px;color:#a94442;font:11px monospace;white-space:pre-wrap;user-select:text;';
+            var close = document.createElement('a');
+            close.href = '#';
+            close.innerHTML = '&times;';
+            close.style.cssText = 'position:absolute;top:4px;right:10px;color:#a94442;font:bold 16px sans-serif;text-decoration:none;';
+            close.onclick = function (e) { e.preventDefault(); banner.parentNode.removeChild(banner); };
+            banner.appendChild(close);
+            document.body.appendChild(banner);
+        }
+        var entry = document.createElement('div');
+        entry.style.cssText = 'margin-top:4px;';
+        entry.textContent = text;
+        banner.appendChild(entry);
     };
 </script>
 <script src="../js/bundles/common-bundle.js"></script>

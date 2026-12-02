@@ -3836,6 +3836,13 @@ module Ladb::OpenCutList
       reference_manipulator = divider_manipulators.max_by { |face_manipulator| face_manipulator.face.area(face_manipulator.transformation) }
       return nil if reference_manipulator.nil?
 
+      # The definitions the divider is about to be instanced INTO, the
+      # container's and its ancestors' : a container holding faces of its own
+      # is a part of the cutlist too (a shelf drawn or exploded straight into
+      # the carcass group), and may well be the very shape the divider
+      # repeats - but instancing it inside itself is a recursive definition.
+      container_definitions = (cavities_def.container_path || []).map { |entity| entity.definition if entity.respond_to?(:definition) }.compact
+
       # [ occurrence path, instance, WORLD face manipulators, face planes ] of
       # every part of the container, computed once : the neighbourhood of each
       # candidate is read against the same set the divider's own is
@@ -3844,6 +3851,7 @@ module Ladb::OpenCutList
         next nil unless path.is_a?(Array) && !path.empty?
         instance = path.last
         next nil unless instance.respond_to?(:definition) && !instance.deleted?
+        next nil if container_definitions.include?(instance.definition)
         face_manipulators = drawing_def.face_manipulators.map { |face_manipulator|
           FaceManipulator.new(face_manipulator.face, drawing_def.transformation * face_manipulator.transformation)
         }

@@ -330,7 +330,7 @@ LadbAbstractTab.prototype.registerCommand = function (command, block) {
     if (typeof block === 'function') {
         this._commands[command] = block;
     } else {
-        alert('Action\'s block must be a function');
+        this.dialog.notify('Action\'s block must be a function', 'error');
     }
 };
 
@@ -349,7 +349,7 @@ LadbAbstractTab.prototype.executeCommand = function (command, parameters, callba
         }
 
     } else {
-        alert('Command ' + command + ' not found');
+        this.dialog.notify('Command ' + command + ' not found', 'error');
     }
 };
 

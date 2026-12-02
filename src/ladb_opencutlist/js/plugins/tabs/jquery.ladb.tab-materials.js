@@ -191,7 +191,7 @@
         if (material) {
             this.showMaterialModal(material, tab, propertiesTab, callback, updatedCallback);
         } else {
-            alert('Material not found (id=' + id + ')');
+            this.dialog.notify('Material not found (id=' + id + ')', 'error');
         }
     };
 

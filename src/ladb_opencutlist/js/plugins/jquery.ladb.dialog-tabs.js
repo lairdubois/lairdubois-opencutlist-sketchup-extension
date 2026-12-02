@@ -812,7 +812,7 @@
 
                     // Bind button
                     $btnZzz.on('click', function() {
-                        alert(i18next.t('core.upgrade.zzz'));
+                        that.notify(i18next.t('core.upgrade.zzz'), 'warning');
                     });
 
                 } else {
