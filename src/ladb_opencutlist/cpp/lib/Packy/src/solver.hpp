@@ -680,9 +680,6 @@ namespace Packy {
             if (j.contains("use_tree_search")) {
                 parameters_.use_tree_search = j["use_tree_search"].get<bool>();
             }
-            if (j.contains("use_sequential_single_knapsack")) {
-                parameters_.use_sequential_single_knapsack = j["use_sequential_single_knapsack"].get<bool>();
-            }
             if (j.contains("use_sequential_value_correction")) {
                 parameters_.use_sequential_value_correction = j["use_sequential_value_correction"].get<bool>();
             }
@@ -696,8 +693,8 @@ namespace Packy {
             if (j.contains("not_anytime_tree_search_queue_size")) {
                 parameters_.not_anytime_tree_search_queue_size = j["not_anytime_tree_search_queue_size"].get<NodeId>();
             }
-            if (j.contains("not_anytime_sequential_single_knapsack_subproblem_tree_search_queue_size")) {
-                parameters_.not_anytime_sequential_single_knapsack_subproblem_tree_search_queue_size = j["not_anytime_sequential_single_knapsack_subproblem_tree_search_queue_size"].get<NodeId>();
+            if (j.contains("not_anytime_sequential_value_correction_subproblem_tree_search_queue_size")) {
+                parameters_.not_anytime_sequential_value_correction_subproblem_tree_search_queue_size = j["not_anytime_sequential_value_correction_subproblem_tree_search_queue_size"].get<NodeId>();
             }
             if (j.contains("not_anytime_sequential_value_correction_number_of_iterations")) {
                 parameters_.not_anytime_sequential_value_correction_number_of_iterations = j["not_anytime_sequential_value_correction_number_of_iterations"].get<Counter>();
@@ -1010,9 +1007,6 @@ namespace Packy {
                 parameters_.use_benders_decomposition = j["use_benders_decomposition"].get<bool>();
             }
 
-            if (j.contains("sequential_value_correction_subproblem_tree_search_queue_size")) {
-                parameters_.sequential_value_correction_subproblem_tree_search_queue_size = j["sequential_value_correction_subproblem_tree_search_queue_size"].get<NodeId>();
-            }
             if (j.contains("column_generation_subproblem_tree_search_queue_size")) {
                 parameters_.column_generation_subproblem_tree_search_queue_size = j["column_generation_subproblem_tree_search_queue_size"].get<NodeId>();
             }
@@ -1775,9 +1769,6 @@ namespace Packy {
         ) override {
             TypedSolver::read_parameters(j);
 
-            if (j.contains("sequential_value_correction_subproblem_tree_search_queue_size")) {
-                parameters_.sequential_value_correction_subproblem_tree_search_queue_size = j["sequential_value_correction_subproblem_tree_search_queue_size"].get<NodeId>();
-            }
             if (j.contains("column_generation_subproblem_tree_search_queue_size")) {
                 parameters_.column_generation_subproblem_tree_search_queue_size = j["column_generation_subproblem_tree_search_queue_size"].get<NodeId>();
             }
@@ -1979,9 +1970,6 @@ namespace Packy {
                 parameters_.maximum_approximation_ratio_factor = j["maximum_approximation_ratio_factor"].get<double>();
             }
 
-            if (j.contains("sequential_value_correction_subproblem_tree_search_queue_size")) {
-                parameters_.sequential_value_correction_subproblem_tree_search_queue_size = j["sequential_value_correction_subproblem_tree_search_queue_size"].get<NodeId>();
-            }
             if (j.contains("column_generation_subproblem_tree_search_queue_size")) {
                 parameters_.column_generation_subproblem_tree_search_queue_size = j["column_generation_subproblem_tree_search_queue_size"].get<NodeId>();
             }
